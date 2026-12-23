@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+class VerifySyncToken
+{
+    public function handle(Request $request, Closure $next): Response
+    {
+        $expected = (string) config('services.sso_internal.sync_token', '');
+        $provided = (string) $request->header('X-SSO-Sync-Token', '');
+
+        if ($expected === '' || $provided === '' || ! hash_equals($expected, $provided)) {
+            return response()->json([
+                'message' => 'Token sinkronisasi tidak valid.',
+            ], 401);
+        }
+
+        return $next($request);
+    }
+}
