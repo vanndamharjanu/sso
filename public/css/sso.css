@@ -39,6 +39,10 @@
     box-sizing: border-box;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 html {
     font-size: 16px;
     -webkit-text-size-adjust: 100%;
@@ -1234,13 +1238,12 @@ textarea.form-control {
 
 .login-shell {
     flex: 1;
-    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     width: 100%;
-    padding: 24px 16px;
+    padding: 24px 16px 12px;
 }
 
 .login-frame {
@@ -1325,6 +1328,9 @@ textarea.form-control {
 }
 
 .aside-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
     padding-top: 14px;
     border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
@@ -1332,6 +1338,20 @@ textarea.form-control {
 .aside-points li:first-child {
     padding-top: 0;
     border-top: 0;
+}
+
+.aside-point-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background-color: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #f6cd5a;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
 }
 
 .aside-point-title {
@@ -1362,6 +1382,73 @@ textarea.form-control {
     display: flex;
     flex-direction: column;
     justify-content: center;
+}
+
+.login-panel .alert {
+    margin-bottom: 28px;
+}
+
+/* ---------- GUEST LEGAL CONTAINER (ALIGNED EDGES) ---------- */
+.guest-container {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.guest-header-bar {
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.guest-main {
+    flex: 1;
+    padding-top: 28px;
+    padding-bottom: 48px;
+}
+
+.guest-legal-tabs {
+    display: inline-flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.guest-legal-tab {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--saizu-navy-muted);
+    background-color: var(--saizu-surface);
+    border: 1px solid var(--saizu-border);
+    text-decoration: none;
+}
+
+.guest-legal-tab:hover {
+    color: var(--saizu-navy);
+    border-color: var(--saizu-teal);
+    text-decoration: none;
+}
+
+.guest-legal-tab.is-active {
+    background-color: var(--saizu-green);
+    border-color: var(--saizu-green);
+    color: #ffffff;
+}
+
+@media (min-width: 768px) {
+    .guest-container {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
 }
 
 .login-mobile-brand {
@@ -1396,7 +1483,7 @@ textarea.form-control {
 .login-sub {
     font-size: 0.88rem;
     color: var(--saizu-navy-muted);
-    margin-bottom: 22px;
+    margin-bottom: 18px;
     line-height: 1.5;
 }
 
@@ -1547,13 +1634,14 @@ textarea.form-control {
 }
 
 .login-outer-footer {
-    padding-top: 16px;
+    padding: 0 16px 20px;
     text-align: center;
     font-size: 0.78rem;
     color: var(--saizu-navy-muted);
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 6px;
 }
 
@@ -1620,8 +1708,8 @@ textarea.form-control {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 14px;
-    padding: 18px 20px;
+    gap: 16px;
+    padding: 20px 22px;
     border-radius: var(--radius-lg);
     border: 1px solid var(--saizu-border);
     background-color: var(--saizu-surface);
@@ -1641,22 +1729,33 @@ textarea.form-control {
 .app-tile-head {
     display: flex;
     align-items: flex-start;
-    gap: 12px;
+    gap: 14px;
 }
 
 .app-monogram {
-    width: 40px;
-    height: 40px;
+    width: 52px;
+    height: 52px;
     border-radius: var(--radius-md);
     background-color: var(--saizu-green-soft);
     color: var(--saizu-green);
     font-weight: 800;
-    font-size: 0.95rem;
+    font-size: 1rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
     border: 1px solid rgba(19, 111, 58, 0.18);
+}
+
+.app-logo-img {
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-md);
+    object-fit: contain;
+    background-color: var(--saizu-surface);
+    border: 1px solid var(--saizu-border);
+    padding: 5px;
+    flex-shrink: 0;
 }
 
 .app-tile-title {
@@ -1911,7 +2010,7 @@ textarea.form-control {
     }
 
     .apps-grid {
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
     }
 }
 

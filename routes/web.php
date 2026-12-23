@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\ClientController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\PortalController;
@@ -18,6 +19,13 @@ Route::middleware('guest')->group(function (): void {
 
     Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])->middleware('throttle:20,1')->name('auth.google');
     Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->middleware('throttle:20,1')->name('auth.google.callback');
+
+    Route::get('/lupa-password', [ForgotPasswordController::class, 'showFormEmail'])->name('password.request');
+    Route::post('/lupa-password', [ForgotPasswordController::class, 'sendOtp'])->middleware('throttle:10,1')->name('password.email');
+    Route::get('/lupa-password/verifikasi', [ForgotPasswordController::class, 'showFormOtp'])->name('password.otp.form');
+    Route::post('/lupa-password/verifikasi', [ForgotPasswordController::class, 'verifyOtp'])->middleware('throttle:10,1')->name('password.otp.verify');
+    Route::get('/lupa-password/reset', [ForgotPasswordController::class, 'showFormReset'])->name('password.reset.form');
+    Route::post('/lupa-password/reset', [ForgotPasswordController::class, 'resetPassword'])->middleware('throttle:10,1')->name('password.update.mandiri');
 });
 
 Route::get('/sso/logout', [LoginController::class, 'ssoLogout'])->name('sso.logout');
@@ -49,3 +57,12 @@ Route::middleware('auth')->group(function (): void {
         Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit-logs.index');
     });
 });
+
+if (app()->environment('local')) {
+    Route::get('/_preview-error/{code}', function (int $code) {
+        $allowed = [401, 403, 404, 405, 419, 429, 500, 503];
+        abort_unless(in_array($code, $allowed, true), 404);
+
+        return response()->view("errors.{$code}", [], $code);
+    })->whereNumber('code');
+}

@@ -52,6 +52,8 @@ class AuthAuditLog extends Model
             'logout' => 'Keluar dari sesi',
             'sso_logout' => 'Keluar terpusat dari SSO',
             'password_changed' => 'Kata sandi diperbarui',
+            'password_otp_requested' => 'Permintaan OTP reset sandi',
+            'password_reset_self' => 'Reset kata sandi mandiri (OTP)',
             'password_reset_by_admin' => 'Kata sandi direset admin',
             'user_suspended' => 'Akun ditangguhkan',
             'user_activated' => 'Akun diaktifkan kembali',

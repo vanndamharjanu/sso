@@ -13,7 +13,7 @@
 
     <section class="card">
         <div class="card-body">
-            <form method="POST" action="{{ $isEdit ? route('admin.clients.update', $client) : route('admin.clients.store') }}" class="form-stack" data-submit-lock>
+            <form method="POST" action="{{ $isEdit ? route('admin.clients.update', $client) : route('admin.clients.store') }}" enctype="multipart/form-data" class="form-stack" data-submit-lock>
                 @csrf
                 @if ($isEdit)
                     @method('PUT')
@@ -47,6 +47,28 @@
                     <div class="form-group">
                         <label for="owner_contact" class="form-label">Kontak PIC / Developer</label>
                         <input id="owner_contact" type="text" name="owner_contact" value="{{ old('owner_contact', $client->owner_contact) }}" class="form-control" placeholder="Nama unit atau kontak pengelola">
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="logo_file" class="form-label">Upload Logo Aplikasi (PNG/JPG/WebP, maks. 1 MB)</label>
+                        <input id="logo_file" type="file" name="logo_file" accept="image/png,image/jpeg,image/webp" class="form-control">
+                        @if ($isEdit && ! empty($client->logo_url))
+                            <div style="display: flex; align-items: center; gap: 10px; margin-top: 6px;">
+                                <img src="{{ $client->logo_url }}" alt="Logo {{ $client->name }}" width="36" height="36" class="app-logo-img">
+                                <label class="check-row" for="remove_logo" style="min-height: 32px;">
+                                    <input id="remove_logo" type="checkbox" name="remove_logo" value="1">
+                                    <span>Hapus logo saat ini</span>
+                                </label>
+                            </div>
+                        @endif
+                    </div>
+
+                    <div class="form-group">
+                        <label for="logo_url" class="form-label">Atau URL Logo Aplikasi (Opsional)</label>
+                        <input id="logo_url" type="text" name="logo_url" value="{{ old('logo_url', $client->logo_url) }}" class="form-control" placeholder="https://aplikasi.uinsaizu.ac.id/img/logo.png">
+                        <span class="form-help">Dipakai jika tidak mengunggah file logo.</span>
                     </div>
                 </div>
 

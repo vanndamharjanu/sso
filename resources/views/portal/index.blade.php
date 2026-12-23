@@ -49,7 +49,11 @@
                 @endphp
                 <a href="{{ $app->home_url }}" class="app-tile" target="_blank" rel="noopener noreferrer">
                     <div class="app-tile-head">
-                        <span class="app-monogram" aria-hidden="true">{{ $initials ?: 'AP' }}</span>
+                        @if (! empty($app->logo_url))
+                            <img src="{{ $app->logo_url }}" alt="Logo {{ $app->name }}" width="52" height="52" class="app-logo-img">
+                        @else
+                            <span class="app-monogram" aria-hidden="true">{{ $initials ?: 'AP' }}</span>
+                        @endif
                         <div style="min-width: 0;">
                             <div class="app-tile-title text-break">{{ $app->name }}</div>
                             <p class="app-tile-desc">{{ $app->description ?: 'Layanan internal UIN Prof. K.H. Saifuddin Zuhri Purwokerto.' }}</p>

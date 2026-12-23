@@ -14,5 +14,9 @@ class ExampleTest extends TestCase
             ->assertSee('Masuk ke SSO')
             ->assertSee('Username (NIP)')
             ->assertSee('Masuk dengan Google');
+
+        $this->get('/syarat-layanan')->assertOk()->assertSee('Syarat Layanan SSO UIN SAIZU');
+        $this->get('/kebijakan-privasi')->assertOk()->assertSee('Kebijakan Privasi SSO UIN SAIZU');
+        $this->get('/halaman-tidak-ada-xyz')->assertStatus(404)->assertSee('Halaman Ini Lagi Cuti');
     }
 }

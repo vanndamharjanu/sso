@@ -67,11 +67,13 @@ class ClientController extends Controller
         );
 
         $plainSecret = $client->plainSecret;
+        $logoUrl = $this->resolveLogoUrl($request, $validated['slug'] ?: Str::slug($validated['name']), $validated['logo_url'] ?? null);
 
         $client->forceFill([
             'slug' => $validated['slug'] ?: Str::slug($validated['name']),
             'description' => $validated['description'] ?? null,
             'home_url' => $validated['home_url'] ?? null,
+            'logo_url' => $logoUrl,
             'is_first_party' => $request->boolean('is_first_party'),
             'allowed_affiliations' => array_values($validated['allowed_affiliations'] ?? []),
             'post_logout_redirect_uris' => $logoutUris,
@@ -107,11 +109,18 @@ class ClientController extends Controller
             return back()->withErrors(['redirect_uris' => 'Minimal satu Redirect URI yang valid (http/https) wajib diisi.'])->withInput();
         }
 
+        $slug = $validated['slug'] ?: Str::slug($validated['name']);
+        $logoUrl = $this->resolveLogoUrl($request, $slug, $validated['logo_url'] ?? $client->logo_url);
+        if ($request->boolean('remove_logo')) {
+            $logoUrl = null;
+        }
+
         $client->forceFill([
             'name' => $validated['name'],
-            'slug' => $validated['slug'] ?: Str::slug($validated['name']),
+            'slug' => $slug,
             'description' => $validated['description'] ?? null,
             'home_url' => $validated['home_url'] ?? null,
+            'logo_url' => $logoUrl,
             'redirect_uris' => $redirectUris,
             'is_first_party' => $request->boolean('is_first_party'),
             'allowed_affiliations' => array_values($validated['allowed_affiliations'] ?? []),
@@ -159,6 +168,20 @@ class ClientController extends Controller
             'slug' => ['nullable', 'alpha_dash', 'max:80', 'unique:oauth_clients,slug' . ($ignoreId ? ',' . $ignoreId . ',id' : '')],
             'description' => ['nullable', 'string', 'max:255'],
             'home_url' => ['nullable', 'url:http,https', 'max:255'],
+            'logo_url' => ['nullable', 'string', 'max:255', function (string $attr, mixed $value, \Closure $fail): void {
+                $v = trim((string) $value);
+                if ($v === '') {
+                    return;
+                }
+                if (str_starts_with($v, '/img/clients/')) {
+                    return;
+                }
+                $scheme = strtolower((string) parse_url($v, PHP_URL_SCHEME));
+                if (! in_array($scheme, ['http', 'https'], true) || ! filter_var($v, FILTER_VALIDATE_URL)) {
+                    $fail('URL logo harus diawali http:// atau https://.');
+                }
+            }],
+            'logo_file' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:1024'],
             'redirect_uris' => ['required', 'string'],
             'post_logout_redirect_uris' => ['nullable', 'string'],
             'allowed_affiliations' => ['nullable', 'array'],
@@ -188,5 +211,26 @@ class ClientController extends Controller
         }
 
         return array_values(array_unique($urls));
+    }
+
+    private function resolveLogoUrl(Request $request, string $slug, ?string $fallbackUrl): ?string
+    {
+        if ($request->hasFile('logo_file')) {
+            $file = $request->file('logo_file');
+            $dir = public_path('img/clients');
+            if (! is_dir($dir)) {
+                mkdir($dir, 0755, true);
+            }
+            $ext = strtolower($file->getClientOriginalExtension() ?: 'png');
+            $safeSlug = Str::slug($slug) ?: 'app';
+            $filename = $safeSlug . '-' . Str::lower(Str::random(8)) . '.' . $ext;
+            $file->move($dir, $filename);
+
+            return '/img/clients/' . $filename;
+        }
+
+        $trimmed = trim((string) $fallbackUrl);
+
+        return $trimmed !== '' ? $trimmed : null;
     }
 }

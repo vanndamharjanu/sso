@@ -12,7 +12,7 @@
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="{{ asset('css/sso.css') }}?v=9">
+    <link rel="stylesheet" href="{{ asset('css/sso.css') }}?v=11">
 </head>
 
 <body>
@@ -153,7 +153,7 @@
 
             <footer class="app-footer">
                 <div class="footer-inner">
-                    <span>&copy; {{ date('Y') }} Single Sign On UIN SAIZU</span>
+                    <span>&copy; {{ date('Y') }} Single Sign-On UIN SAIZU</span>
                     <div class="footer-links">
                         <a href="{{ route('legal.terms') }}">Syarat Layanan</a>
                         <a href="{{ route('legal.privacy') }}">Kebijakan Privasi</a>

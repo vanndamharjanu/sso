@@ -10,8 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="{{ asset('css/sso.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('css/sso.css') }}?v=14">
 </head>
 
 <body class="login-page">
@@ -35,39 +34,48 @@
                             class="login-aside-logo" fetchpriority="high">
                         <div>
                             <div class="login-aside-brand-name">SSO UIN SAIZU</div>
-                            <div class="login-aside-brand-sub">Single Sign On</div>
+                            <div class="login-aside-brand-sub">Single Sign-On</div>
                         </div>
                     </div>
 
                     <div style="margin-top: 28px;">
                         <h2>Satu akun untuk semua layanan <span class="login-aside-accent">UIN SAIZU.</span></h2>
                         <p class="login-aside-lead">
-                            Masuk satu kali untuk membuka aplikasi kampus tanpa perlu mengetik kata
-                            sandi berulang kali.
+                            Masuk sekali untuk membuka aplikasi internal kampus tanpa perlu mengetik kata sandi berulang kali.
                         </p>
 
                         <ul class="aside-points">
                             <li>
-                                <span class="aside-point-title">Masuk sekali, pakai bersama</span>
-                                <span class="aside-point-desc">Satu akun dipakai untuk berbagai aplikasi internal
-                                    kampus.</span>
+                                <span class="aside-point-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <polyline points="16 11 18 13 22 9"/>
+                                    </svg>
+                                </span>
+                                <span>
+                                    <span class="aside-point-title">Akun tetap terhubung</span>
+                                    <span class="aside-point-desc">Riwayat akun tetap terjaga meski status kepegawaian atau NIP diperbarui.</span>
+                                </span>
                             </li>
                             <li>
-                                <span class="aside-point-title">Akun tetap terhubung</span>
-                                <span class="aside-point-desc">Riwayat akun tetap terjaga meski status kepegawaian atau
-                                    NIP diperbarui.</span>
-                            </li>
-                            <li>
-                                <span class="aside-point-title">Bisa dibuka dari perangkat apa saja</span>
-                                <span class="aside-point-desc">Tampilan menyesuaikan layar komputer, tablet, dan
-                                    ponsel.</span>
+                                <span class="aside-point-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                        <polyline points="9 12 11 14 15 10"/>
+                                    </svg>
+                                </span>
+                                <span>
+                                    <span class="aside-point-title">Riwayat masuk terpantau</span>
+                                    <span class="aside-point-desc">Aktivitas masuk tercatat di menu Akun Saya agar Anda bisa mengecek keamanan akun sendiri.</span>
+                                </span>
                             </li>
                         </ul>
                     </div>
                 </div>
 
                 <div class="login-aside-foot">
-                    Dikelola UIN Prof. K.H. Saifuddin Zuhri Purwokerto
+                    Dikelola oleh UIN Prof. K.H. Saifuddin Zuhri Purwokerto
                 </div>
             </aside>
 
@@ -79,8 +87,7 @@
                     <div>
                         <div style="font-size: 0.92rem; font-weight: 800; color: var(--saizu-navy); line-height: 1.15;">
                             SSO UIN SAIZU</div>
-                        <div style="font-size: 0.74rem; color: var(--saizu-navy-muted);">UIN Prof. K.H. Saifuddin Zuhri
-                        </div>
+                        <div style="font-size: 0.74rem; color: var(--saizu-navy-muted);">Single Sign-On</div>
                     </div>
                 </div>
 
@@ -90,7 +97,7 @@
                     @if (!empty($targetClient))
                         Masuk dengan NIP untuk melanjutkan ke <strong>{{ $targetClient->name }}</strong>.
                     @else
-                        Masukkan akun Anda untuk membuka layanan aplikasi kampus.
+                        Masuk dengan NIP Anda untuk membuka layanan kampus.
                     @endif
                 </p>
 
@@ -124,15 +131,28 @@
                         <label for="password" class="floating-label">Kata Sandi</label>
                         <button type="button" class="floating-toggle" id="togglePassword"
                             aria-label="Tampilkan kata sandi" aria-pressed="false">
-                            <i class="bi bi-eye" id="togglePasswordIcon" aria-hidden="true"></i>
+                            <svg id="eyeShowIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                            <svg id="eyeHideIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                                <line x1="1" y1="1" x2="23" y2="23"/>
+                            </svg>
                         </button>
                     </div>
 
-                    <label class="check-row" for="remember" style="margin: -4px 0;">
-                        <input id="remember" type="checkbox" name="remember" value="1"
-                            {{ old('remember') ? 'checked' : '' }}>
-                        <span>Ingat saya</span>
-                    </label>
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -4px 0; flex-wrap: wrap;">
+                        <label class="check-row" for="remember">
+                            <input id="remember" type="checkbox" name="remember" value="1"
+                                {{ old('remember') ? 'checked' : '' }}>
+                            <span>Ingat saya</span>
+                        </label>
+                        <a href="{{ route('password.request') }}" style="font-size: 0.86rem; font-weight: 700; color: var(--saizu-green); min-height: 44px; display: inline-flex; align-items: center;">
+                            Lupa Kata Sandi?
+                        </a>
+                    </div>
 
                     <button type="submit" class="btn btn-primary btn-block" style="min-height: 48px;"
                         data-loading-text="Memeriksa akun...">
@@ -159,26 +179,28 @@
                 <p class="login-security-note">Jangan bagikan kata sandi Anda kepada siapa pun.</p>
             </section>
         </div>
-
-        <footer class="login-outer-footer">
-            <span>&copy; {{ date('Y') }} UIN Prof. K.H. Saifuddin Zuhri Purwokerto</span>
-            <span class="footer-links">
-                <a href="{{ route('legal.terms') }}">Syarat Layanan</a>
-                <a href="{{ route('legal.privacy') }}">Kebijakan Privasi</a>
-            </span>
-        </footer>
     </main>
+
+    <footer class="login-outer-footer">
+        <span>&copy; {{ date('Y') }} SSO UIN SAIZU</span>
+        <span class="footer-links">
+            <a href="{{ route('legal.terms') }}">Syarat Layanan</a>
+            <a href="{{ route('legal.privacy') }}">Kebijakan Privasi</a>
+        </span>
+    </footer>
 
     <script>
         (function() {
             const toggle = document.getElementById('togglePassword');
             const input = document.getElementById('password');
-            const icon = document.getElementById('togglePasswordIcon');
-            if (toggle && input && icon) {
+            const showIcon = document.getElementById('eyeShowIcon');
+            const hideIcon = document.getElementById('eyeHideIcon');
+            if (toggle && input && showIcon && hideIcon) {
                 toggle.addEventListener('click', () => {
                     const show = input.type === 'password';
                     input.type = show ? 'text' : 'password';
-                    icon.className = show ? 'bi bi-eye-slash' : 'bi bi-eye';
+                    showIcon.style.display = show ? 'none' : '';
+                    hideIcon.style.display = show ? '' : 'none';
                     toggle.setAttribute('aria-pressed', String(show));
                     toggle.setAttribute('aria-label', show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
                 });
