@@ -8,7 +8,7 @@
         <h1 class="page-title">Aplikasi Klien SSO</h1>
         <p class="page-subtitle">Kelola aplikasi kampus yang diizinkan memakai login terpusat OAuth 2.0 + PKCE.</p>
     </div>
-    <a href="{{ route('admin.clients.create') }}" class="btn btn-primary btn-sm">Daftarkan Aplikasi</a>
+    <a href="{{ route('admin.clients.create') }}" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg" aria-hidden="true"></i><span>Daftarkan Aplikasi</span></a>
 </div>
 
 @if (session('new_client_credentials'))
@@ -71,7 +71,7 @@
                 <div class="empty-state-title">Belum ada aplikasi klien terdaftar</div>
                 <p style="font-size: 0.9rem;">Tambahkan aplikasi pertama untuk mendapatkan Client ID dan Client Secret OAuth 2.0.</p>
                 <div style="margin-top: 14px;">
-                    <a href="{{ route('admin.clients.create') }}" class="btn btn-primary btn-sm">Daftarkan Aplikasi</a>
+                    <a href="{{ route('admin.clients.create') }}" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg" aria-hidden="true"></i><span>Daftarkan Aplikasi</span></a>
                 </div>
             </div>
         @else
@@ -83,7 +83,7 @@
                             <th>Client ID &amp; Redirect URI</th>
                             <th>Afiliasi Diizinkan</th>
                             <th>Status</th>
-                            <th>Aksi</th>
+                            <th style="text-align: right;">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -116,19 +116,23 @@
                                         {{ $client->revoked ? 'Nonaktif' : 'Aktif' }}
                                     </span>
                                 </td>
-                                <td>
-                                    <div class="action-row">
-                                        <a href="{{ route('admin.clients.edit', $client) }}" class="btn btn-secondary btn-table">Ubah</a>
+                                <td style="text-align: right;">
+                                    <div class="action-row justify-content-end">
+                                        <a href="{{ route('admin.clients.edit', $client) }}" class="btn btn-warning btn-table">
+                                            <i class="bi bi-pencil-square" aria-hidden="true"></i><span>Ubah</span>
+                                        </a>
                                         @if ($client->confidential())
                                             <form method="POST" action="{{ route('admin.clients.rotate-secret', $client) }}" onsubmit="return confirm('Ganti Client Secret untuk {{ addslashes($client->name) }}? Secret lama langsung berhenti bekerja.')">
                                                 @csrf
-                                                <button type="submit" class="btn btn-secondary btn-table">Rotasi Secret</button>
+                                                <button type="submit" class="btn btn-secondary btn-table">
+                                                    <i class="bi bi-key" aria-hidden="true"></i><span>Rotasi Secret</span>
+                                                </button>
                                             </form>
                                         @endif
                                         <form method="POST" action="{{ route('admin.clients.toggle', $client) }}">
                                             @csrf
                                             <button type="submit" class="btn {{ $client->revoked ? 'btn-primary' : 'btn-danger-outline' }} btn-table">
-                                                {{ $client->revoked ? 'Aktifkan' : 'Nonaktifkan' }}
+                                                <i class="bi {{ $client->revoked ? 'bi-check-lg' : 'bi-slash-circle' }}" aria-hidden="true"></i><span>{{ $client->revoked ? 'Aktifkan' : 'Nonaktifkan' }}</span>
                                             </button>
                                         </form>
                                     </div>
@@ -166,11 +170,11 @@
                             </div>
                         </div>
                         <div class="action-row">
-                            <a href="{{ route('admin.clients.edit', $client) }}" class="btn btn-secondary btn-sm">Ubah</a>
+                            <a href="{{ route('admin.clients.edit', $client) }}" class="btn btn-warning btn-sm"><i class="bi bi-pencil-square" aria-hidden="true"></i><span>Ubah</span></a>
                             <form method="POST" action="{{ route('admin.clients.toggle', $client) }}">
                                 @csrf
                                 <button type="submit" class="btn {{ $client->revoked ? 'btn-primary' : 'btn-danger-outline' }} btn-sm btn-block">
-                                    {{ $client->revoked ? 'Aktifkan' : 'Nonaktifkan' }}
+                                    <i class="bi {{ $client->revoked ? 'bi-check-lg' : 'bi-slash-circle' }}" aria-hidden="true"></i><span>{{ $client->revoked ? 'Aktifkan' : 'Nonaktifkan' }}</span>
                                 </button>
                             </form>
                         </div>

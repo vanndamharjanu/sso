@@ -944,6 +944,27 @@ textarea:disabled {
     color: #ffffff;
 }
 
+.btn-warning {
+    --bs-btn-bg: #f4c44e;
+    --bs-btn-border-color: #e2ae32;
+    --bs-btn-color: var(--saizu-navy);
+    --bs-btn-hover-bg: #eab538;
+    --bs-btn-hover-border-color: #d49d1e;
+    --bs-btn-hover-color: var(--saizu-navy);
+    --bs-btn-active-bg: #dfa829;
+    --bs-btn-active-border-color: #c79014;
+    --bs-btn-active-color: var(--saizu-navy);
+    background-color: #f4c44e;
+    border-color: #e2ae32;
+    color: var(--saizu-navy);
+}
+
+.btn-warning:hover {
+    background-color: #eab538;
+    border-color: #d49d1e;
+    color: var(--saizu-navy);
+}
+
 .btn-danger-outline {
     background-color: var(--saizu-surface);
     color: var(--saizu-danger);

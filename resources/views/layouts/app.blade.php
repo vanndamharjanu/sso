@@ -8,7 +8,7 @@
     <link rel="shortcut icon" href="{{ asset('img/logo.png') }}" type="image/png">
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/sso.css') }}?v=16">
+    <link rel="stylesheet" href="{{ asset('css/sso.css') }}?v=17">
 </head>
 
 <body>

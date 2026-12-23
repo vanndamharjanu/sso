@@ -8,7 +8,7 @@
         <h1 class="page-title">Pengguna SSO</h1>
         <p class="page-subtitle">Daftar identitas terpusat pegawai dan afiliasi lain yang tersimpan di SSO.</p>
     </div>
-    <a href="{{ route('admin.users.create') }}" class="btn btn-primary btn-sm">Tambah Pengguna</a>
+    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalTambahUser"><i class="bi bi-plus-lg" aria-hidden="true"></i><span>Tambah Pengguna</span></button>
 </div>
 
 <section class="card">
@@ -63,7 +63,7 @@
                             <th>Afiliasi &amp; Unit</th>
                             <th>Status Akun</th>
                             <th>Login Terakhir</th>
-                            <th>Aksi</th>
+                            <th style="text-align: right;">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -104,8 +104,12 @@
                                 <td class="tabular-nums">
                                     {{ $item->last_login_at ? $item->last_login_at->timezone('Asia/Jakarta')->translatedFormat('d M Y, H:i') . ' WIB' : 'Belum pernah' }}
                                 </td>
-                                <td>
-                                    <a href="{{ route('admin.users.show', $item) }}" class="btn btn-secondary btn-table">Detail</a>
+                                <td style="text-align: right;">
+                                    <div class="action-row justify-content-end">
+                                        <a href="{{ route('admin.users.show', $item) }}" class="btn btn-navy btn-table">
+                                            <i class="bi bi-eye" aria-hidden="true"></i><span>Detail</span>
+                                        </a>
+                                    </div>
                                 </td>
                             </tr>
                         @endforeach
@@ -139,7 +143,7 @@
                                 <span class="tabular-nums">{{ $item->last_login_at ? $item->last_login_at->timezone('Asia/Jakarta')->translatedFormat('d M Y, H:i') . ' WIB' : 'Belum pernah' }}</span>
                             </div>
                         </div>
-                        <a href="{{ route('admin.users.show', $item) }}" class="btn btn-secondary btn-sm btn-block">Lihat Detail Akun</a>
+                        <a href="{{ route('admin.users.show', $item) }}" class="btn btn-navy btn-sm btn-block"><i class="bi bi-eye" aria-hidden="true"></i><span>Lihat Detail Akun</span></a>
                     </article>
                 @endforeach
             </div>
@@ -151,4 +155,103 @@
         @endif
     </div>
 </section>
+
+{{-- Modal Tambah Pengguna SSO --}}
+@php $createErrors = isset($errors) ? $errors->getBag('createUser') : null; @endphp
+<div class="modal fade" id="modalTambahUser" tabindex="-1" aria-labelledby="modalTambahUserLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title fs-6 fw-bold" id="modalTambahUserLabel">Tambah Pengguna SSO</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <form method="POST" action="{{ route('admin.users.store') }}" data-submit-lock>
+                @csrf
+                <div class="modal-body form-stack" style="gap: 14px;">
+                    @if ($createErrors && $createErrors->any())
+                        <div class="alert alert-danger mb-0" role="alert">
+                            @foreach ($createErrors->all() as $err)
+                                <div>{{ $err }}</div>
+                            @endforeach
+                        </div>
+                    @endif
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="create_name" class="form-label">Nama Lengkap</label>
+                            <input id="create_name" type="text" name="name" value="{{ old('name') }}" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="create_identifier_code" class="form-label">NIP / NIM</label>
+                            <input id="create_identifier_code" type="text" name="identifier_code" value="{{ old('identifier_code') }}" class="form-control tabular-nums" placeholder="Tanpa spasi" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="create_affiliation_type" class="form-label">Jenis Afiliasi</label>
+                            <select id="create_affiliation_type" name="affiliation_type" class="form-select" required>
+                                @foreach ($affiliationTypes as $type)
+                                    <option value="{{ $type }}" {{ old('affiliation_type', 'pegawai') === $type ? 'selected' : '' }}>{{ ucfirst($type) }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="create_sub_type" class="form-label">Status / Jenjang</label>
+                            <input id="create_sub_type" type="text" name="sub_type" value="{{ old('sub_type', 'PNS') }}" class="form-control" placeholder="PNS, PPPK, Tetap BLU, S1, S2">
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="create_unit_name" class="form-label">Unit Kerja / Fakultas</label>
+                            <input id="create_unit_name" type="text" name="unit_name" value="{{ old('unit_name') }}" class="form-control">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="create_position_title" class="form-label">Jabatan / Prodi</label>
+                            <input id="create_position_title" type="text" name="position_title" value="{{ old('position_title') }}" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="create_email" class="form-label">Email (Opsional untuk Login Google)</label>
+                            <input id="create_email" type="email" name="email" value="{{ old('email') }}" class="form-control" placeholder="nama@uinsaizu.ac.id">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="create_password" class="form-label">Kata Sandi Awal</label>
+                            <input id="create_password" type="password" name="password" class="form-control" minlength="8" required>
+                        </div>
+                    </div>
+
+                    <label class="check-row" for="create_is_admin">
+                        <input id="create_is_admin" type="checkbox" name="is_admin" value="1" {{ old('is_admin') ? 'checked' : '' }}>
+                        <span>Berikan hak Administrator SSO</span>
+                    </label>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-primary btn-sm" data-loading-text="Menyimpan...">Simpan Pengguna</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 @endsection
+
+@if (($createErrors && $createErrors->any()) || session('open_create_user_modal'))
+@push('scripts')
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+    const el = document.getElementById('modalTambahUser');
+    if (el && window.bootstrap) {
+        new bootstrap.Modal(el).show();
+    }
+});
+</script>
+@endpush
+@endif

@@ -55,16 +55,14 @@ class UserController extends Controller
         ]);
     }
 
-    public function create(): View
+    public function create(): RedirectResponse
     {
-        return view('admin.users.create', [
-            'affiliationTypes' => UserAffiliation::ALLOWED_TYPES,
-        ]);
+        return redirect()->route('admin.users.index')->with('open_create_user_modal', true);
     }
 
     public function store(Request $request, IdentitySyncService $syncService): RedirectResponse
     {
-        $validated = $request->validate([
+        $validated = $request->validateWithBag('createUser', [
             'name' => ['required', 'string', 'max:255'],
             'identifier_code' => ['required', 'string', 'max:50'],
             'affiliation_type' => ['required', 'in:pegawai,mahasiswa,alumni,eksternal'],
@@ -101,7 +99,7 @@ class UserController extends Controller
                 ],
             ]);
         } catch (\Throwable $e) {
-            return back()->withErrors(['identifier_code' => $e->getMessage()])->withInput();
+            return back()->withErrors(['identifier_code' => $e->getMessage()], 'createUser')->withInput();
         }
 
         return redirect()->route('admin.users.show', $result['user'])
