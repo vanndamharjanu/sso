@@ -52,7 +52,7 @@
         @if ($users->isEmpty())
             <div class="empty-state">
                 <div class="empty-state-title">Data pengguna tidak ditemukan</div>
-                <p style="font-size: 0.9rem;">Ubah kata kunci pencarian, atau jalankan sinkronisasi dari SIM-OKH dengan perintah <code>php artisan sso:sync-pegawai</code>.</p>
+                <p style="font-size: 0.9rem;">Ubah kata kunci pencarian, jalankan sinkronisasi dari sistem data induk kampus, atau tambahkan pengguna secara manual.</p>
             </div>
         @else
             <div class="desktop-table-wrap">

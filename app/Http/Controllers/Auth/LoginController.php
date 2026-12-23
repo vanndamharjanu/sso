@@ -156,31 +156,23 @@ class LoginController extends Controller
         $clientId = trim((string) $request->query('client_id', ''));
         $postLogoutUri = trim((string) $request->query('post_logout_redirect_uri', ''));
 
+        // Wajib sertakan client_id aktif + post_logout_redirect_uri terdaftar agar GET /sso/logout tidak bisa disalahgunakan untuk Logout CSRF
+        $client = $clientId !== ''
+            ? OAuthClient::where('id', $clientId)->where('revoked', false)->first()
+            : null;
+
+        if (! $client || ! $client->isAllowedPostLogoutUri($postLogoutUri)) {
+            return redirect()->route($user ? 'portal.index' : 'login');
+        }
+
         if ($user) {
-            AuthAuditLog::record('sso_logout', $user, $user->primaryNip() ?? $user->primaryNim(), $clientId ?: null, [], $request);
+            AuthAuditLog::record('sso_logout', $user, $user->primaryNip() ?? $user->primaryNim(), $client->id, [], $request);
         }
 
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        if ($postLogoutUri !== '') {
-            $client = $clientId !== '' ? OAuthClient::where('id', $clientId)->where('revoked', false)->first() : null;
-
-            if ($client && $client->isAllowedPostLogoutUri($postLogoutUri)) {
-                return redirect()->away($postLogoutUri);
-            }
-
-            // Jika client_id tidak dikirim, cocokkan terhadap daftar post_logout_redirect_uris aplikasi aktif
-            if (! $client) {
-                $matched = OAuthClient::where('revoked', false)->get()
-                    ->first(fn (OAuthClient $c) => $c->isAllowedPostLogoutUri($postLogoutUri));
-                if ($matched) {
-                    return redirect()->away($postLogoutUri);
-                }
-            }
-        }
-
-        return redirect()->route('login')->with('status', 'Sesi SSO Anda telah diakhiri.');
+        return redirect()->away($postLogoutUri);
     }
 }

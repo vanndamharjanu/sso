@@ -1,3 +1,43 @@
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/vendor/fonts/plus-jakarta-sans-latin-400.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/vendor/fonts/plus-jakarta-sans-latin-500.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('/vendor/fonts/plus-jakarta-sans-latin-600.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/vendor/fonts/plus-jakarta-sans-latin-700.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url('/vendor/fonts/plus-jakarta-sans-latin-800.woff2') format('woff2');
+}
+
 /* SSO UIN SAIZU Design System
  * Palette drawn from UIN Saizu official branding:
  * Core 1: Forest Green (#136f3a), Core 2: Saizu Teal (#0f766e), Accent: Warm Gold (#d99b1e)
@@ -1388,48 +1428,49 @@ textarea.form-control {
     margin-bottom: 28px;
 }
 
-/* ---------- GUEST LEGAL CONTAINER (ALIGNED EDGES) ---------- */
+/* ---------- GUEST LEGAL CONTAINER (FULL WIDTH + AIRY MOBILE) ---------- */
 .guest-container {
     width: 100%;
-    max-width: 960px;
-    margin: 0 auto;
     padding-left: 16px;
     padding-right: 16px;
 }
 
 .guest-header-bar {
-    min-height: 68px;
+    min-height: 58px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
 }
 
 .guest-main {
     flex: 1;
-    padding-top: 28px;
-    padding-bottom: 48px;
+    width: 100%;
+    padding-top: 18px;
+    padding-bottom: 32px;
 }
 
 .guest-legal-tabs {
-    display: inline-flex;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
+    margin-bottom: 16px;
 }
 
 .guest-legal-tab {
     display: inline-flex;
     align-items: center;
-    min-height: 38px;
-    padding: 6px 14px;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 12px;
     border-radius: var(--radius-sm);
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 700;
     color: var(--saizu-navy-muted);
     background-color: var(--saizu-surface);
     border: 1px solid var(--saizu-border);
     text-decoration: none;
+    text-align: center;
 }
 
 .guest-legal-tab:hover {
@@ -1444,10 +1485,80 @@ textarea.form-control {
     color: #ffffff;
 }
 
+.legal-intro {
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: var(--saizu-navy-body);
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--saizu-border);
+}
+
+.legal-sections {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+.legal-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.legal-section h2 {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--saizu-navy);
+}
+
+.legal-section p {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--saizu-navy-body);
+}
+
+.guest-back-label-desktop {
+    display: none;
+}
+
 @media (min-width: 768px) {
     .guest-container {
-        padding-left: 24px;
-        padding-right: 24px;
+        padding-left: 28px;
+        padding-right: 28px;
+    }
+
+    .guest-header-bar {
+        min-height: 64px;
+    }
+
+    .guest-main {
+        padding-top: 26px;
+        padding-bottom: 48px;
+    }
+
+    .guest-legal-tabs {
+        display: inline-flex;
+        margin-bottom: 20px;
+    }
+
+    .guest-legal-tab {
+        min-height: 38px;
+        padding: 6px 16px;
+    }
+
+    .guest-back-label-mobile {
+        display: none;
+    }
+
+    .guest-back-label-desktop {
+        display: inline;
+    }
+}
+
+@media (min-width: 1024px) {
+    .legal-sections {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 32px;
     }
 }
 

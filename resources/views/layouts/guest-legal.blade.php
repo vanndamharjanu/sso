@@ -5,11 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title') - SSO UIN SAIZU</title>
     <link rel="shortcut icon" href="{{ asset('img/logo.png') }}" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="{{ asset('css/sso.css') }}?v=13">
+    <link rel="stylesheet" href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/sso.css') }}?v=16">
 </head>
 <body class="app-shell">
     <div class="brand-ribbon" aria-hidden="true"></div>
@@ -24,7 +21,10 @@
                 </span>
             </a>
 
-            <a href="{{ route('login') }}" class="btn btn-secondary btn-sm">Kembali ke Halaman Masuk</a>
+            <a href="{{ route('login') }}" class="btn btn-secondary btn-sm">
+                <span class="guest-back-label-mobile">Masuk</span>
+                <span class="guest-back-label-desktop">Kembali ke Halaman Masuk</span>
+            </a>
         </div>
     </header>
 

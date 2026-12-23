@@ -6,13 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Portal') - SSO UIN SAIZU</title>
     <link rel="shortcut icon" href="{{ asset('img/logo.png') }}" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="{{ asset('css/sso.css') }}?v=11">
+    <link rel="stylesheet" href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/sso.css') }}?v=16">
 </head>
 
 <body>
@@ -118,7 +114,6 @@
                     <button type="button" class="menu-toggle-btn" id="sidebarMobileOpen" aria-controls="ssoSidebar"
                         aria-expanded="false">
                         <i class="bi bi-list" aria-hidden="true"></i>
-                        <span>Menu</span>
                     </button>
 
                     <button type="button" class="sso-collapse-btn" id="sidebarDesktopToggle"
@@ -221,7 +216,7 @@
         </div>
     @endauth
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="{{ asset('vendor/bootstrap/bootstrap.bundle.min.js') }}" defer></script>
     <script>
         (function() {
             const layout = document.getElementById('ssoLayout');

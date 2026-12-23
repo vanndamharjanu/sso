@@ -22,12 +22,12 @@
                 <div class="form-grid-2">
                     <div class="form-group">
                         <label for="name" class="form-label">Nama Aplikasi</label>
-                        <input id="name" type="text" name="name" value="{{ old('name', $client->name) }}" class="form-control" placeholder="Contoh: SIM-OKH UIN SAIZU" required>
+                        <input id="name" type="text" name="name" value="{{ old('name', $client->name) }}" class="form-control" placeholder="Contoh: Portal Layanan UIN SAIZU" required>
                     </div>
 
                     <div class="form-group">
                         <label for="slug" class="form-label">Slug Aplikasi</label>
-                        <input id="slug" type="text" name="slug" value="{{ old('slug', $client->slug) }}" class="form-control" placeholder="simokh">
+                        <input id="slug" type="text" name="slug" value="{{ old('slug', $client->slug) }}" class="form-control" placeholder="portal-layanan">
                         <span class="form-help">Opsional, huruf kecil dan tanda hubung.</span>
                     </div>
                 </div>
@@ -40,7 +40,7 @@
                 <div class="form-grid-2">
                     <div class="form-group">
                         <label for="home_url" class="form-label">URL Beranda Aplikasi</label>
-                        <input id="home_url" type="url" name="home_url" value="{{ old('home_url', $client->home_url) }}" class="form-control" placeholder="https://simokh.uinsaizu.ac.id">
+                        <input id="home_url" type="url" name="home_url" value="{{ old('home_url', $client->home_url) }}" class="form-control" placeholder="https://aplikasi.uinsaizu.ac.id">
                         <span class="form-help">Diisi agar aplikasi muncul sebagai kartu di Portal Aplikasi.</span>
                     </div>
 
@@ -74,13 +74,13 @@
 
                 <div class="form-group">
                     <label for="redirect_uris" class="form-label">Redirect URI (Callback OAuth 2.0)</label>
-                    <textarea id="redirect_uris" name="redirect_uris" class="form-control tabular-nums" required placeholder="https://simokh.uinsaizu.ac.id/auth/sso/callback">{{ old('redirect_uris', implode("\n", $client->redirect_uris ?? [])) }}</textarea>
+                    <textarea id="redirect_uris" name="redirect_uris" class="form-control tabular-nums" required placeholder="https://aplikasi.uinsaizu.ac.id/auth/sso/callback">{{ old('redirect_uris', implode("\n", $client->redirect_uris ?? [])) }}</textarea>
                     <span class="form-help">Satu URL per baris. Wajib diawali http:// atau https://.</span>
                 </div>
 
                 <div class="form-group">
                     <label for="post_logout_redirect_uris" class="form-label">Post-Logout Redirect URI (Opsional)</label>
-                    <textarea id="post_logout_redirect_uris" name="post_logout_redirect_uris" class="form-control tabular-nums" placeholder="https://simokh.uinsaizu.ac.id/login">{{ old('post_logout_redirect_uris', implode("\n", $client->post_logout_redirect_uris ?? [])) }}</textarea>
+                    <textarea id="post_logout_redirect_uris" name="post_logout_redirect_uris" class="form-control tabular-nums" placeholder="https://aplikasi.uinsaizu.ac.id/login">{{ old('post_logout_redirect_uris', implode("\n", $client->post_logout_redirect_uris ?? [])) }}</textarea>
                     <span class="form-help">Daftar alamat tujuan aman setelah keluar lewat /sso/logout.</span>
                 </div>
 

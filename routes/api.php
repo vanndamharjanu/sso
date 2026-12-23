@@ -9,7 +9,7 @@ Route::get('/userinfo', [UserInfoController::class, 'show'])
     ->name('api.userinfo');
 
 Route::prefix('internal/sync')
-    ->middleware(['sync.token', 'throttle:240,1'])
+    ->middleware(['sync.token', 'throttle:1200,1'])
     ->group(function (): void {
         Route::post('/pegawai', [SyncController::class, 'syncPegawai'])->name('api.sync.pegawai');
         Route::post('/mahasiswa', [SyncController::class, 'syncMahasiswa'])->name('api.sync.mahasiswa');

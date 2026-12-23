@@ -28,15 +28,19 @@ Route::middleware('guest')->group(function (): void {
     Route::post('/lupa-password/reset', [ForgotPasswordController::class, 'resetPassword'])->middleware('throttle:10,1')->name('password.update.mandiri');
 });
 
-Route::get('/sso/logout', [LoginController::class, 'ssoLogout'])->name('sso.logout');
+Route::get('/sso/logout', [LoginController::class, 'ssoLogout'])
+    ->middleware('throttle:30,1')
+    ->name('sso.logout');
 
-Route::middleware('auth')->group(function (): void {
+Route::middleware(['auth', 'active'])->group(function (): void {
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
     Route::get('/portal', [PortalController::class, 'index'])->name('portal.index');
     Route::get('/akun', [PortalController::class, 'account'])->name('portal.account');
     Route::get('/akun/password', [PortalController::class, 'showPasswordForm'])->name('portal.password');
-    Route::post('/akun/password', [PortalController::class, 'updatePassword'])->name('portal.password.update');
+    Route::post('/akun/password', [PortalController::class, 'updatePassword'])
+        ->middleware('throttle:10,1')
+        ->name('portal.password.update');
 
     Route::prefix('admin')->name('admin.')->middleware('admin')->group(function (): void {
         Route::get('/clients', [ClientController::class, 'index'])->name('clients.index');

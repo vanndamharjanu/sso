@@ -229,17 +229,39 @@ class SsoSecurityAndFlowTest extends TestCase
             'allowed_affiliations' => ['pegawai'],
         ]);
 
-        // Domain asing ditolak -> jatuh aman ke /login SSO
+        // Domain asing ditolak: tidak logout (anti Logout CSRF) dan tidak redirect ke domain luar
         $this->actingAs($user)
             ->get('/sso/logout?client_id=' . $client->id . '&post_logout_redirect_uri=https://evil.example/phish')
-            ->assertRedirect(route('login'));
+            ->assertRedirect(route('portal.index'));
 
-        $this->assertGuest();
+        $this->assertAuthenticatedAs($user);
 
-        // Domain terdaftar diizinkan
+        // Domain terdaftar diizinkan -> sesi diakhiri dan diarahkan balik ke klien
         $this->actingAs($user)
             ->get('/sso/logout?client_id=' . $client->id . '&post_logout_redirect_uri=http://simokh.local/login')
             ->assertRedirect('http://simokh.local/login');
+
+        $this->assertGuest();
+    }
+
+    public function test_suspended_user_is_immediately_logged_out_by_active_middleware(): void
+    {
+        $user = app(IdentitySyncService::class)->syncFromSource('simokh', UserAffiliation::TYPE_PEGAWAI, [
+            'source_record_id' => 'pegawai:333',
+            'name' => 'Pegawai Ditangguhkan',
+            'nip' => '199303032020121033',
+            'password_plain' => 'SandiAman333!',
+            'is_active' => true,
+        ])['user'];
+
+        $this->actingAs($user);
+        $user->forceFill(['status' => User::STATUS_SUSPENDED])->save();
+
+        $this->get('/portal')
+            ->assertRedirect(route('login'))
+            ->assertSessionHasErrors('nip');
+
+        $this->assertGuest();
     }
 
     public function test_admin_pages_enforce_admin_role_and_render_cleanly(): void

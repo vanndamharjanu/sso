@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\OAuthClient;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Passport\Passport;
 
@@ -18,6 +19,10 @@ class AppServiceProvider extends ServiceProvider
     {
         \Carbon\Carbon::setLocale('id');
         Paginator::useBootstrapFive();
+
+        if ($this->app->environment('production')) {
+            URL::forceScheme('https');
+        }
 
         Passport::useClientModel(OAuthClient::class);
         Passport::tokensCan([
