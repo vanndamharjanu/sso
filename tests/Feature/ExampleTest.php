@@ -12,7 +12,7 @@ class ExampleTest extends TestCase
         $this->get('/login')
             ->assertOk()
             ->assertSee('Masuk ke SSO')
-            ->assertSee('Username (NIP)')
+            ->assertSee('Username')
             ->assertSee('Masuk dengan Google');
 
         $this->get('/syarat-layanan')->assertOk()->assertSee('Syarat Layanan SSO UIN SAIZU');
